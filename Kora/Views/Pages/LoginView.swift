@@ -80,7 +80,20 @@ struct LoginView: View {
                     switch step {
                     case .code(let email):
                         EmailCodeView(email: email) {
-                            path.append(.createPassword)
+                            Task {
+                                guard let userId = coordinator.userId else { return }
+
+                                do {
+                                    coordinator.profile = try await profileService.fetchProfile(userId: userId)
+                                    if coordinator.profile == nil {
+                                        path.append(.createPassword)
+                                    } else {
+                                        coordinator.state = .main
+                                    }
+                                } catch {
+                                    path.append(.createPassword)
+                                }
+                            }
                         }
 
                     case .createPassword:
