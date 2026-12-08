@@ -103,7 +103,7 @@ struct EmailLoginView: View {
 
             Group {
                 if resetSent {
-                    Text("Check your email for a reset link.")
+                    Text("Check your email for a reset link")
                         .font(.system(size: 14, weight: .medium))
                         .foregroundStyle(Color.secondary)
                         .frame(maxWidth: .infinity)

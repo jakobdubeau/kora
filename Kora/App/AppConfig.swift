@@ -11,4 +11,5 @@ enum AppConfig {
     static let supabaseURL = URL(string: Secrets.supabaseURL)!
     static let supabaseKey = Secrets.supabaseKey
     static let redirectURL = URL(string: "kora://auth-callback")!
+    static let resetPasswordURL = URL(string: "kora://reset-password")!
 }

@@ -49,7 +49,7 @@ struct SupabaseAuthService {
     }
 
     func sendPasswordReset(to email: String) async throws {
-        try await client.auth.resetPasswordForEmail(email, redirectTo: AppConfig.redirectURL)
+        try await client.auth.resetPasswordForEmail(email, redirectTo: AppConfig.resetPasswordURL)
     }
 
     // .email verifies whether the code came from a signup or a magic link
