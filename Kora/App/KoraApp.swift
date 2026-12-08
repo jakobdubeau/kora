@@ -28,6 +28,8 @@ struct KoraApp: App {
                     LoginView()
                 case .onboarding:
                     OnboardingView()
+                case .resetPassword:
+                    ResetPasswordView()
                 case .main:
                     TabsView()
                 }
@@ -43,7 +45,9 @@ struct KoraApp: App {
                 Task {
                     coordinator.session = try? await authService.session(from: url)
 
-                    if let userId = coordinator.userId {
+                    if coordinator.session != nil, url.host == "reset-password" {
+                        coordinator.state = .resetPassword
+                    } else if let userId = coordinator.userId {
                         do {
                             coordinator.profile = try await profileService.fetchProfile(userId: userId)
                             coordinator.state = coordinator.profile == nil ? .onboarding : .main

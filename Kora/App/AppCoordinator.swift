@@ -13,6 +13,7 @@ enum AppState {
     case splash
     case login
     case onboarding
+    case resetPassword
     case main
 }
 
