@@ -17,6 +17,7 @@ struct EmailLoginView: View {
     @State private var vm = AuthViewModel()
     @State private var email: String = ""
     @State private var password: String = ""
+    @State private var resetSent = false
 
     private var canSubmit: Bool {
         !email.isEmpty && !password.isEmpty && !vm.isLoading
@@ -73,7 +74,10 @@ struct EmailLoginView: View {
                         .padding(.leading, 4)
                 }
             }
-            .onChange(of: email) { _, _ in vm.errorMessage = nil }
+            .onChange(of: email) { _, _ in
+                vm.errorMessage = nil
+                resetSent = false
+            }
             .onChange(of: password) { _, _ in vm.errorMessage = nil }
 
             Button {
@@ -96,6 +100,37 @@ struct EmailLoginView: View {
             }
             .buttonStyle(.plain)
             .allowsHitTesting(canSubmit)
+
+            Group {
+                if resetSent {
+                    Text("Check your email for a reset link.")
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundStyle(Color.secondary)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 32)
+                } else {
+                    Button {
+                        Task {
+                            resetSent = await vm.sendPasswordReset(to: email)
+                        }
+                    } label: {
+                        HStack(spacing: 4) {
+                            Text("Forgot password?")
+                                .foregroundStyle(Color.secondary)
+                            Text("Reset")
+                                .fontWeight(.semibold)
+                                .foregroundStyle(Color.white)
+                        }
+                        .font(.system(size: 14, weight: .medium))
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 32)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .allowsHitTesting(!email.isEmpty)
+                }
+            }
+            .padding(.top, -24)
         }
         .padding(.horizontal, 22)
         .frame(maxWidth: .infinity, maxHeight: .infinity)

@@ -35,6 +35,20 @@ final class AuthViewModel {
         }
     }
 
+    func sendPasswordReset(to email: String) async -> Bool {
+        errorMessage = nil
+        isLoading = true
+        defer { isLoading = false }
+
+        do {
+            try await authService.sendPasswordReset(to: email)
+            return true
+        } catch {
+            errorMessage = "Couldn't send a reset link to that address."
+            return false
+        }
+    }
+
     func verifyCode(_ code: String, for email: String) async -> Session? {
         errorMessage = nil
         isLoading = true

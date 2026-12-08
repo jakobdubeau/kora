@@ -48,6 +48,10 @@ struct SupabaseAuthService {
         try await client.auth.signInWithOTP(email: email)
     }
 
+    func sendPasswordReset(to email: String) async throws {
+        try await client.auth.resetPasswordForEmail(email, redirectTo: AppConfig.redirectURL)
+    }
+
     // .email verifies whether the code came from a signup or a magic link
     func verifyEmailCode(email: String, code: String) async throws -> AuthResponse {
         try await client.auth.verifyOTP(email: email, token: code, type: .email)
