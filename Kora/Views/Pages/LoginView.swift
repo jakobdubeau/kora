@@ -235,6 +235,7 @@ struct LoginView: View {
                 }
 
                 Button {
+                    emailFocused = false
                     path.append(.emailLogin)
                 } label: {
                     HStack(spacing: 4) {
