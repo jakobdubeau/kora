@@ -26,7 +26,7 @@ struct EmailLoginView: View {
     var body: some View {
         VStack(spacing: 42) {
             VStack(spacing: 16) {
-                Text("Welcome back")
+                Text("Welcome back!")
                     .font(.system(size: 22, weight: .medium))
                     .fontDesign(.monospaced)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -130,7 +130,7 @@ struct EmailLoginView: View {
                     .allowsHitTesting(!email.isEmpty)
                 }
             }
-            .padding(.top, -24)
+            .padding(.top, -32)
         }
         .padding(.horizontal, 22)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
